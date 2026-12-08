@@ -4,15 +4,86 @@
     {
       "source": "/.well-known/assetlinks.json",
       "headers": [
-        { "key": "Content-Type", "value": "application/json" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/.well-known/apple-app-site-association", "destination": "https://kindred-server.onrender.com/.well-known/apple-app-site-association" },
-    { "source": "/post/:id", "destination": "https://kindred-server.onrender.com/post/:id" },
-    { "source": "/p/:id", "destination": "https://kindred-server.onrender.com/p/:id" },
-    { "source": "/((?!\\.well-known/).*)", "destination": "/index.html" }
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "destination": "https://kindred-server.onrender.com/.well-known/apple-app-site-association"
+    },
+    {
+      "source": "/post/:id",
+      "destination": "https://kindred-server.onrender.com/post/:id"
+    },
+    {
+      "source": "/p/:id",
+      "destination": "https://kindred-server.onrender.com/p/:id"
+    },
+    {
+      "source": "/r/:code",
+      "destination": "https://kindred-server.onrender.com/r/:code"
+    },
+    {
+      "source": "/invite/:code",
+      "destination": "https://kindred-server.onrender.com/invite/:code"
+    },
+    {
+      "source": "/referrals",
+      "destination": "https://kindred-server.onrender.com/referrals"
+    },
+    {
+      "source": "/family/:path*",
+      "destination": "https://kindred-server.onrender.com/family/:path*"
+    },
+    {
+      "source": "/notes",
+      "destination": "https://kindred-server.onrender.com/notes"
+    },
+    {
+      "source": "/notes/:path*",
+      "destination": "https://kindred-server.onrender.com/notes/:path*"
+    },
+    {
+      "source": "/safety-net",
+      "destination": "https://kindred-server.onrender.com/safety-net"
+    },
+    {
+      "source": "/safety-net/:path*",
+      "destination": "https://kindred-server.onrender.com/safety-net/:path*"
+    },
+    {
+      "source": "/calls",
+      "destination": "https://kindred-server.onrender.com/calls"
+    },
+    {
+      "source": "/open/:path*",
+      "destination": "https://kindred-server.onrender.com/open/:path*"
+    },
+    {
+      "source": "/((?!\\.well-known/).*)",
+      "destination": "/index.html"
+    }
   ]
 }

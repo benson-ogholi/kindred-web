@@ -1,0 +1,19 @@
+# Netlify (ignored by Vercel, which uses vercel.json).
+# NOTE: Cloudflare Pages does NOT proxy to another origin from _redirects —
+# there, serve .well-known/apple-app-site-association as a static file and
+# route these paths to the API with a Worker / Pages Function instead.
+/.well-known/assetlinks.json                 /.well-known/assetlinks.json  200
+/.well-known/apple-app-site-association      https://kindred-server.onrender.com/.well-known/apple-app-site-association  200
+/post/*                                      https://kindred-server.onrender.com/post/:splat  200
+/p/*                                         https://kindred-server.onrender.com/p/:splat  200
+/r/*                                         https://kindred-server.onrender.com/r/:splat  200
+/invite/*                                    https://kindred-server.onrender.com/invite/:splat  200
+/referrals                                   https://kindred-server.onrender.com/referrals  200
+/family/*                                    https://kindred-server.onrender.com/family/:splat  200
+/notes                                       https://kindred-server.onrender.com/notes  200
+/notes/*                                     https://kindred-server.onrender.com/notes/:splat  200
+/safety-net                                  https://kindred-server.onrender.com/safety-net  200
+/safety-net/*                                https://kindred-server.onrender.com/safety-net/:splat  200
+/calls                                       https://kindred-server.onrender.com/calls  200
+/open/*                                      https://kindred-server.onrender.com/open/:splat  200
+/*                                           /index.html  200
