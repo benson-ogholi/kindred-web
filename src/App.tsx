@@ -16,6 +16,7 @@ import AboutPage from "./landing_page/about/About";
 import TermsPage from "./landing_page/policy/Terms";
 import PrivacyPage from "./landing_page/policy/Privacy";
 import NotFound from "./landing_page/policy/NotFound";
+import OpenInApp from "./landing_page/applink/OpenInApp";
 import AdminLogin from "./admin/AdminAuth";
 import AdminDashboard from "./admin/AdminDashboard";
 import UserManagement from "./admin/UserManagement";
@@ -75,6 +76,19 @@ const AppContent = () => {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          {/* Shared app links: open the Kokohor app (see applink/OpenInApp). */}
+          <Route path="/post/:id" element={<OpenInApp />} />
+          <Route path="/p/:id" element={<OpenInApp />} />
+          <Route path="/r/:code" element={<OpenInApp />} />
+          <Route path="/invite/:code" element={<OpenInApp />} />
+          <Route path="/referrals" element={<OpenInApp />} />
+          <Route path="/family/*" element={<OpenInApp />} />
+          <Route path="/notes" element={<OpenInApp />} />
+          <Route path="/notes/*" element={<OpenInApp />} />
+          <Route path="/safety-net" element={<OpenInApp />} />
+          <Route path="/safety-net/*" element={<OpenInApp />} />
+          <Route path="/calls" element={<OpenInApp />} />
+          <Route path="/open/*" element={<OpenInApp />} />
 
           <Route path="/admin" element={<AdminLogin />} />
 
