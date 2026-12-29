@@ -9,7 +9,7 @@ import {
   Avatar,
   Icon,
   ICONS,
-  IosSoon,
+  WebAppButton,
   PlayButton,
   YELLOW,
   YELLOW_SOFT,
@@ -239,7 +239,7 @@ export default function Hero() {
             className="h-2 w-2 animate-pulse rounded-full"
             style={{ background: YELLOW }}
           />
-          Live on Android, iOS coming soon
+          Live on Android and on the web
         </motion.p>
 
         <div className="mt-10 grid gap-10 md:grid-cols-[1.6fr_1fr] md:items-end">
@@ -313,7 +313,13 @@ export default function Hero() {
             </Small>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <PlayButton />
-              <IosSoon />
+              <WebAppButton />
+              <a
+                href="#install"
+                className="text-sm font-medium underline underline-offset-4"
+              >
+                How to install
+              </a>
             </div>
           </motion.div>
         </div>

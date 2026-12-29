@@ -4,6 +4,8 @@ import logoImg from "../../assets/new.png";
 
 export const PLAY_STORE =
   "https://play.google.com/store/apps/details?id=com.kokohor.app&hl=en";
+/** The app itself, in the browser (public/app, built from the Kokohor repo). */
+export const WEB_APP = "/app/index.html";
 export const EMAIL = "info@kokohorcircle.com";
 export const YELLOW = "#FFC400";
 export const YELLOW_SOFT = "#FFF3C2";
@@ -24,6 +26,7 @@ export const ICONS = {
     "M6 9h12v8a1 1 0 01-1 1H7a1 1 0 01-1-1V9zM8 5l1.5 2.5M16 5l-1.5 2.5M6 9a6 6 0 0112 0",
   mobile:
     "M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2",
+  monitor: "M4 4h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zM12 16v4M8 20h8",
   users:
     "M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8zM21 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75",
   clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
@@ -108,6 +111,15 @@ export const PlayButton = ({ dark = true }: { dark?: boolean }) => (
     }`}
   >
     <Icon d={ICONS.android} className="h-4 w-4" /> Get it on Android
+  </a>
+);
+
+export const WebAppButton = () => (
+  <a
+    href={WEB_APP}
+    className="inline-flex items-center gap-2 rounded-full border border-neutral-900/25 px-5 py-3 text-sm font-medium tracking-[-0.01em] text-neutral-900 transition hover:bg-neutral-100 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+  >
+    <Icon d={ICONS.monitor} className="h-4 w-4" /> Open on the web
   </a>
 );
 

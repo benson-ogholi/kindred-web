@@ -10,6 +10,7 @@ const links = [
   { label: "About", to: "/about" },
   { label: "Safety Vault", to: "/#vault" },
   { label: "Circles", to: "/#circles" },
+  { label: "Install", to: "/#install" },
   { label: "FAQs", to: "/faqs" },
   { label: "Contact", to: "/#contact" },
 ];

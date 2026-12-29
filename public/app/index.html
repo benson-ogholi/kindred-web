@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kokohor</title>
+    <link rel="manifest" href="/app/manifest.webmanifest" />
+    <link rel="icon" href="/app/icon-192.png" />
+    <link rel="apple-touch-icon" href="/app/icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="Kokohor" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script>
+      // The website sends reloaded or shared /app/... pages here as
+      // /app/index.html?to=<path>; put the real address back before the app
+      // reads it. Only paths inside /app/ are accepted.
+      (function () {
+        if (location.pathname !== "/app/index.html") return;
+        var to = new URLSearchParams(location.search).get("to") || "/app/";
+        // Reloading a call page must not ring the other person again.
+        var ok = to.indexOf("/app/") === 0 && to.indexOf("/app/call/") !== 0;
+        history.replaceState(null, "", ok ? to : "/app/");
+      })();
+
+      // On wide windows the current screen shares the window with the side
+      // navigation (264px) and profile (320px), so report the room it has.
+      // Keep in step with src/components/DesktopFrame.tsx.
+      (function () {
+        var real = window.visualViewport;
+        if (!real) return;
+        Object.defineProperty(window, "visualViewport", {
+          value: {
+            get width() {
+              var w = real.width * real.scale;
+              return w < 1000 ? w : w - 264 - (w < 1280 ? 0 : 320);
+            },
+            get height() { return real.height * real.scale; },
+            scale: 1,
+            addEventListener: real.addEventListener.bind(real),
+            removeEventListener: real.removeEventListener.bind(real),
+          },
+        });
+      })();
+    </script>
+    <style>
+      html, body { height: 100%; }
+      html { background: #f3f3f1; }
+      body { overflow: hidden; margin: 0; }
+      /* Dialogs cover the middle column, next to the side navigation. */
+      @media (min-width: 1000px) { body.desktop > div:not(#root) > div { left: 264px !important; } }
+      @media (min-width: 1280px) { body.desktop > div:not(#root) > div { right: 320px !important; } }
+      #root { display: flex; height: 100%; flex: 1; }
+      input, textarea { outline: none; }
+      /* react-native-web's stock teal switch knob; the app only colours the track. */
+      [style*="rgb(0, 150, 136)"] { background-color: #fff !important; }
+    </style>
+  <link rel="preload" href="/app/_expo/static/css/web-3a7eb86fb997d07169dffed76e49e1b8.css" as="style"><link rel="stylesheet" href="/app/_expo/static/css/web-3a7eb86fb997d07169dffed76e49e1b8.css"></head>
+  <body>
+    <noscript>Kokohor needs JavaScript to run.</noscript>
+    <div id="root"></div>
+  <script src="/app/_expo/static/js/web/index-f4d3ba2acca07c294e8e122af678d226.js" defer></script>
+</body>
+</html>

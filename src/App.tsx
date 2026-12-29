@@ -17,6 +17,7 @@ import TermsPage from "./landing_page/policy/Terms";
 import PrivacyPage from "./landing_page/policy/Privacy";
 import NotFound from "./landing_page/policy/NotFound";
 import OpenInApp from "./landing_page/applink/OpenInApp";
+import OpenWebApp from "./landing_page/applink/OpenWebApp";
 import AdminLogin from "./admin/AdminAuth";
 import AdminDashboard from "./admin/AdminDashboard";
 import UserManagement from "./admin/UserManagement";
@@ -89,6 +90,8 @@ const AppContent = () => {
           <Route path="/safety-net/*" element={<OpenInApp />} />
           <Route path="/calls" element={<OpenInApp />} />
           <Route path="/open/*" element={<OpenInApp />} />
+
+          <Route path="/app/*" element={<OpenWebApp />} />
 
           <Route path="/admin" element={<AdminLogin />} />
 
