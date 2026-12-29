@@ -22,7 +22,7 @@
       })();
 
       // On wide windows the current screen shares the window with the side
-      // navigation (264px) and profile (320px), so report the room it has.
+      // navigation (296px) and right column (336px), so report the room it has.
       // Keep in step with src/components/DesktopFrame.tsx.
       (function () {
         var real = window.visualViewport;
@@ -31,7 +31,7 @@
           value: {
             get width() {
               var w = real.width * real.scale;
-              return w < 1000 ? w : w - 264 - (w < 1280 ? 0 : 320);
+              return w < 1000 ? w : w - 296 - (w < 1280 ? 0 : 336);
             },
             get height() { return real.height * real.scale; },
             scale: 1,
@@ -43,11 +43,13 @@
     </script>
     <style>
       html, body { height: 100%; }
-      html { background: #f3f3f1; }
+      html { background: #f6f8fa; }
+      /* Flat look: no shadows anywhere in the browser version. */
+      * { box-shadow: none !important; text-shadow: none !important; }
       body { overflow: hidden; margin: 0; }
-      /* Dialogs cover the middle column, next to the side navigation. */
-      @media (min-width: 1000px) { body.desktop > div:not(#root) > div { left: 264px !important; } }
-      @media (min-width: 1280px) { body.desktop > div:not(#root) > div { right: 320px !important; } }
+      /* Dialogs cover the middle column, below the top bar and next to the side columns. */
+      @media (min-width: 1000px) { body.desktop > div:not(#root) > div { left: 296px !important; top: 72px !important; } }
+      @media (min-width: 1280px) { body.desktop > div:not(#root) > div { right: 336px !important; } }
       #root { display: flex; height: 100%; flex: 1; }
       input, textarea { outline: none; }
       /* react-native-web's stock teal switch knob; the app only colours the track. */
@@ -57,6 +59,6 @@
   <body>
     <noscript>Kokohor needs JavaScript to run.</noscript>
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/index-d30617ada5779df0ebfe9742cd24c11e.js" defer></script>
+  <script src="/app/_expo/static/js/web/index-5540394a2acf92b4ab0488232cb56122.js" defer></script>
 </body>
 </html>
