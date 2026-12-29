@@ -9,6 +9,29 @@
     <link rel="apple-touch-icon" href="/app/icon-180.png" />
     <meta name="apple-mobile-web-app-title" content="Kokohor" />
     <meta name="mobile-web-app-capable" content="yes" />
+    <!-- Colours the phone's status bar; ThemeProvider.tsx keeps it on the app's theme. -->
+    <meta name="theme-color" content="#F6F8FA" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // Use the saved theme's colour before the app loads, so a dark app opened
+      // from the home screen doesn't start with white bars.
+      (function () {
+        try {
+          var mode = localStorage.getItem("kokohor_theme_preference");
+          var dark = mode === "dark" || mode === "dim" || mode === "darkBlue" ||
+            (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          if (!dark) return;
+          document.querySelector('meta[name="theme-color"]').content = "#09090B";
+          document.documentElement.style.background = "#09090B";
+          document.documentElement.style.colorScheme = "dark";
+        } catch (e) {}
+      })();
+      // Chrome's install offer comes once and early; InstallGuide.tsx uses it.
+      addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        window.kokohorInstall = e;
+      });
+    </script>
     <script>
       // The website sends reloaded or shared /app/... pages here as
       // /app/index.html?to=<path>; put the real address back before the app
@@ -52,6 +75,8 @@
       @media (min-width: 1280px) { body.desktop > div:not(#root) > div { right: 336px !important; } }
       #root { display: flex; height: 100%; flex: 1; }
       input, textarea { outline: none; }
+      /* Without its shadow a switched-off knob vanishes on a white card. */
+      div:has(> input[role="switch"]) > div:nth-child(2) { outline: 1px solid rgba(128, 128, 128, .45); }
       /* react-native-web's stock teal switch knob; the app only colours the track. */
       [style*="rgb(0, 150, 136)"] { background-color: #fff !important; }
     </style>
@@ -59,6 +84,6 @@
   <body>
     <noscript>Kokohor needs JavaScript to run.</noscript>
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/index-2ef0baf5c525c63b2333b27f0e2675cc.js" defer></script>
+  <script src="/app/_expo/static/js/web/index-e53c80d338d66a8bdd8094360de273fc.js" defer></script>
 </body>
 </html>

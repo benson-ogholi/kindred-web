@@ -9,6 +9,7 @@ const guides = [
       "Tap “Get it on Android” to open Google Play.",
       "Tap Install.",
       "Open Kokohor and sign in, or create your account.",
+      "Prefer the web? Open Kokohor in Chrome, tap ⋮, then “Add to Home screen”.",
     ],
   },
   {
@@ -16,8 +17,9 @@ const guides = [
     title: "iPhone or iPad",
     steps: [
       "Open Kokohor on the web in Safari.",
-      "Tap the Share button.",
+      "Tap the Share button. If you don’t see it, tap ••• first.",
       "Choose “Add to Home Screen”, then tap Add.",
+      "Open it from your home screen, sign in, and turn on Notifications in Profile.",
     ],
   },
   {
